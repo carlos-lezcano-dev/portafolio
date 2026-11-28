@@ -12,7 +12,12 @@ const { project } = Astro.props;
 <article
 	class="group flex flex-col overflow-hidden rounded-3xl border border-line bg-surface/80 transition duration-500 hover:-translate-y-1 hover:border-accent/40 hover:shadow-2xl"
 >
-	<ProjectVisual preview={project.preview} accent={project.accent} name={project.name} />
+	<ProjectVisual
+		preview={project.preview}
+		accent={project.accent}
+		name={project.name}
+		image={project.image}
+	/>
 
 	<div class="flex flex-1 flex-col p-7">
 		<div class="flex items-center justify-between gap-4">

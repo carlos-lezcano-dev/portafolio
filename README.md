@@ -9,6 +9,7 @@ Landing page personal para presentar experiencia, proyectos y datos de contacto.
 - Contenido editable centralizado en `src/data/portfolio.ts`.
 - Componentes separados en `layout/`, `sections/` y `ui/`.
 - Proyectos mostrados: **Musify**, **Box** y **Box Core**.
+- Capturas reales de Musify y Box en sus tarjetas.
 - LinkedIn y GitHub configurados.
 - Metadatos Open Graph / Twitter y canonical listos para Vercel.
 - Build de producción verificado con `npm run build`.
@@ -19,7 +20,9 @@ Landing page personal para presentar experiencia, proyectos y datos de contacto.
 /
 ├── public/
 │   ├── favicon.svg
-│   └── profile.jpg
+│   ├── profile.jpg
+│   ├── musify-preview.png
+│   └── box-preview.png
 ├── src/
 │   ├── components/
 │   │   ├── layout/     Header y Footer

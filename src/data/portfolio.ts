@@ -33,6 +33,7 @@ export interface Project {
 	links: ProjectLink[];
 	preview: ProjectPreview;
 	accent: Accent;
+	image?: string;
 }
 
 export interface Experience {
@@ -84,6 +85,7 @@ export const projects: Project[] = [
 		],
 		preview: 'music',
 		accent: 'amber',
+		image: '/musify-preview.png',
 	},
 	{
 		index: '02',
@@ -100,6 +102,7 @@ export const projects: Project[] = [
 		],
 		preview: 'dashboard',
 		accent: 'blue',
+		image: '/box-preview.png',
 	},
 	{
 		index: '03',

@@ -5,16 +5,23 @@ interface Props {
 	preview: ProjectPreview;
 	accent: Accent;
 	name: string;
+	image?: string;
 }
 
-const { preview, accent, name } = Astro.props;
+const { preview, accent, name, image } = Astro.props;
 
 const accents: Record<Accent, { text: string; bg: string; soft: string; border: string }> = {
 	blue: { text: 'text-accent', bg: 'bg-accent', soft: 'bg-accent/10', border: 'border-accent/30' },
 	amber: { text: 'text-amber', bg: 'bg-amber', soft: 'bg-amber/10', border: 'border-amber/30' },
 };
 
+const imageMeta: Partial<Record<ProjectPreview, { title: string; tag: string }>> = {
+	dashboard: { title: 'Panel', tag: 'Next.js' },
+	music: { title: 'Player', tag: 'React Native' },
+};
+
 const current = accents[accent];
+const meta = image ? imageMeta[preview] : undefined;
 ---
 
 <div
@@ -24,7 +31,29 @@ const current = accents[accent];
 >
 	<div class="absolute inset-0 opacity-40 [background-image:linear-gradient(to_right,#2d3032_1px,transparent_1px),linear-gradient(to_bottom,#2d3032_1px,transparent_1px)] [background-size:28px_28px]"></div>
 
-	{preview === 'dashboard' && (
+	{image && meta && (
+		<>
+			<img
+				src={image}
+				alt=""
+				aria-hidden="true"
+				loading="lazy"
+				decoding="async"
+				class="absolute inset-0 size-full object-cover object-top"
+			/>
+			<div class="absolute inset-0 bg-gradient-to-t from-night/90 via-night/10 to-night/40"></div>
+			<div class="absolute inset-x-0 top-0 flex items-start justify-between gap-3 p-4">
+				<p class="rounded-full border border-white/10 bg-night/80 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-text backdrop-blur">
+					{name} / {meta.title}
+				</p>
+				<span class:list={['rounded-full px-2 py-1 font-mono text-[10px] backdrop-blur', current.soft, current.text]}>
+					{meta.tag}
+				</span>
+			</div>
+		</>
+	)}
+
+	{!image && preview === 'dashboard' && (
 		<div class="relative flex h-full items-center justify-center p-6">
 			<div class="w-full max-w-xs rounded-2xl border border-line bg-surface/95 p-4 shadow-2xl">
 				<div class="flex items-center justify-between">
@@ -46,7 +75,7 @@ const current = accents[accent];
 		</div>
 	)}
 
-	{preview === 'backend' && (
+	{!image && preview === 'backend' && (
 		<div class="relative flex h-full items-center justify-center p-6">
 			<div class="w-full max-w-xs rounded-2xl border border-line bg-surface/95 p-4 shadow-2xl">
 				<div class="flex items-center justify-between">
@@ -66,7 +95,7 @@ const current = accents[accent];
 		</div>
 	)}
 
-	{preview === 'music' && (
+	{!image && preview === 'music' && (
 		<div class="relative flex h-full items-center justify-center p-6">
 			<div class="w-full max-w-xs rounded-2xl border border-line bg-surface/95 p-4 shadow-2xl">
 				<div class="flex items-center justify-between">
