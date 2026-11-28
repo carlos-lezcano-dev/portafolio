@@ -77,7 +77,7 @@ Los colores y tipografías se definen en `src/styles/global.css` mediante `@them
 
 | Proyecto | Descripción | Enlace |
 | --- | --- | --- |
-| Musify | Reproductor de audio en React Native con Supabase DB y Storage. Sin despliegue público. | `carlos-lezcano-dev/musify` |
+| Musify | Reproductor de audio en React Native con Supabase DB y Storage. | `carlos-lezcano-dev/musify` · [Preview](https://musifypy.vercel.app) |
 | Box | Frontend del panel administrativo de Crossfit en Next.js. | `code-loop-py/box` · [Preview](https://box.carlos-lezcano-dev.workers.dev) |
 | Box Core | Backend del panel en NestJS / Node.js. | `code-loop-py/box-core` |
 

@@ -77,7 +77,7 @@ export const projects: Project[] = [
 		index: '01',
 		name: 'Musify',
 		description:
-			'Plataforma de música y reproductor de audio desarrollada en React Native. Utiliza Supabase como base de datos y para almacenar los archivos de audio en buckets. Actualmente sin despliegue público.',
+			'Plataforma de música y reproductor de audio desarrollada en React Native. Utiliza Supabase como base de datos y para almacenar los archivos de audio en buckets. Cuenta con una versión web desplegada públicamente.',
 		tags: ['React Native', 'Supabase', 'Storage'],
 		metrics: [
 			{ value: 'React Native', label: 'app' },
@@ -85,6 +85,7 @@ export const projects: Project[] = [
 		],
 		links: [
 			{ label: 'Code', href: 'https://github.com/carlos-lezcano-dev/musify' },
+			{ label: 'Preview', href: 'https://musifypy.vercel.app' },
 		],
 		preview: 'music',
 		accent: 'amber',
