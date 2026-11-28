@@ -3,7 +3,9 @@ export interface NavItem {
 	href: string;
 }
 
-export type SocialIcon = 'linkedin' | 'github' | 'mail';
+export type SocialIcon = 'linkedin' | 'github' | 'mail' | 'whatsapp';
+
+const whatsappNumber = '595984056232';
 
 export interface SocialLink {
 	label: string;
@@ -55,6 +57,7 @@ export const site = {
 		{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/carlos-lezcano-755837207/', icon: 'linkedin' },
 		{ label: 'GitHub', href: 'https://github.com/carlos-lezcano-dev', icon: 'github' },
 		{ label: 'Email', href: 'mailto:carlos-lezcano-dev@gmail.com', icon: 'mail' },
+		{ label: 'WhatsApp', href: `https://wa.me/${whatsappNumber}`, icon: 'whatsapp' },
 	] satisfies SocialLink[],
 } as const;
 
@@ -150,6 +153,8 @@ export const contact = {
 	titleTail: 'empieza con un hola.',
 	description: '¿Tienes un proyecto en mente? Me encantará conocerlo.',
 	email: 'carlos-lezcano-dev@gmail.com',
+	phone: '+595 984 056 232',
+	whatsapp: `https://wa.me/${whatsappNumber}`,
 	footerNote: 'Tu intención, convertida en producto.',
 	builtWith: 'Desarrollado con Astro + Tailwind',
 } as const;
