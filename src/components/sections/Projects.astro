@@ -1,0 +1,26 @@
+---
+import SectionLabel from '../ui/SectionLabel.astro';
+import ProjectCard from '../ui/ProjectCard.astro';
+import { projects } from '../../data/portfolio';
+---
+
+<section id="proyectos" class="container-page scroll-mt-24 py-24 lg:py-32">
+	<SectionLabel index="01" label="Proyectos" />
+
+	<div class="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+		<h2
+			class="max-w-2xl text-4xl leading-[1.03] font-semibold tracking-[-0.045em] sm:text-5xl lg:text-6xl"
+		>
+			Cosas que he construido.
+		</h2>
+		<p class="max-w-md text-base leading-7 text-muted lg:justify-self-end">
+			Proyectos personales: una app de música y el panel administrativo de Crossfit con usuarios, turnos, reservas, membresías y planes.
+		</p>
+	</div>
+
+	<div class="mt-14 grid gap-6 md:grid-cols-2">
+		{projects.map((project) => (
+			<ProjectCard {project} />
+		))}
+	</div>
+</section>

@@ -1,0 +1,29 @@
+---
+import { contact, site } from '../../data/portfolio';
+---
+
+<footer class="border-t border-line/70 bg-night">
+	<div
+		class="container-page flex flex-col gap-6 py-8 sm:flex-row sm:items-center sm:justify-between"
+	>
+		<div>
+			<p class="font-semibold tracking-tight">{site.brand}</p>
+			<p class="mt-1 text-xs text-muted">{contact.footerNote}</p>
+		</div>
+
+		<nav class="flex flex-wrap gap-6" aria-label="Redes sociales">
+			{site.socials.map((social) => (
+				<a
+					href={social.href}
+					target={social.href.startsWith('http') ? '_blank' : undefined}
+					rel={social.href.startsWith('http') ? 'noreferrer' : undefined}
+					class="text-sm text-muted transition-colors hover:text-accent"
+				>
+					{social.label}
+				</a>
+			))}
+		</nav>
+
+		<p class="text-xs text-muted/70">{contact.builtWith}</p>
+	</div>
+</footer>

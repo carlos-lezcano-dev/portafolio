@@ -1,0 +1,16 @@
+---
+interface Props {
+	index: string;
+	label: string;
+}
+
+const { index, label } = Astro.props;
+---
+
+<div class="mb-8 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-muted">
+	<span class="grid size-8 place-items-center rounded-full border border-line text-[10px] text-text">
+		{index}
+	</span>
+	<span>{label}</span>
+	<span class="h-px w-10 bg-line"></span>
+</div>

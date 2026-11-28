@@ -1,0 +1,101 @@
+---
+import type { Accent, ProjectPreview } from '../../data/portfolio';
+
+interface Props {
+	preview: ProjectPreview;
+	accent: Accent;
+	name: string;
+}
+
+const { preview, accent, name } = Astro.props;
+
+const accents: Record<Accent, { text: string; bg: string; soft: string; border: string }> = {
+	blue: { text: 'text-accent', bg: 'bg-accent', soft: 'bg-accent/10', border: 'border-accent/30' },
+	amber: { text: 'text-amber', bg: 'bg-amber', soft: 'bg-amber/10', border: 'border-amber/30' },
+};
+
+const current = accents[accent];
+---
+
+<div
+	class:list={['relative h-52 overflow-hidden border-b', current.border, current.soft]}
+	role="img"
+	aria-label={`Vista previa de ${name}`}
+>
+	<div class="absolute inset-0 opacity-40 [background-image:linear-gradient(to_right,#2d3032_1px,transparent_1px),linear-gradient(to_bottom,#2d3032_1px,transparent_1px)] [background-size:28px_28px]"></div>
+
+	{preview === 'dashboard' && (
+		<div class="relative flex h-full items-center justify-center p-6">
+			<div class="w-full max-w-xs rounded-2xl border border-line bg-surface/95 p-4 shadow-2xl">
+				<div class="flex items-center justify-between">
+					<p class="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+						{name} / Panel Crossfit
+					</p>
+					<span class:list={['rounded-full px-2 py-0.5 font-mono text-[10px]', current.soft, current.text]}>
+						Next.js
+					</span>
+				</div>
+				<div class="mt-4 grid grid-cols-3 gap-1.5">
+					{['Usuarios', 'Turnos', 'Reservas', 'Membresías', 'Planes', 'Pagos'].map((feature) => (
+						<div class="rounded-md bg-night px-1 py-2 text-center text-[9px] text-muted">
+							{feature}
+						</div>
+					))}
+				</div>
+			</div>
+		</div>
+	)}
+
+	{preview === 'backend' && (
+		<div class="relative flex h-full items-center justify-center p-6">
+			<div class="w-full max-w-xs rounded-2xl border border-line bg-surface/95 p-4 shadow-2xl">
+				<div class="flex items-center justify-between">
+					<p class="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+						{name} / Backend
+					</p>
+					<span class:list={['rounded-full px-2 py-0.5 font-mono text-[10px]', current.soft, current.text]}>
+						NestJS
+					</span>
+				</div>
+				<div class="mt-5 space-y-2 font-mono text-[11px] leading-5 text-muted">
+					<p><span class="text-violet">@Controller</span>(<span class="text-amber">'crossfit'</span>)</p>
+					<p><span class="text-violet">export class</span> BoxCoreController</p>
+					<p class:list={[current.text]}>// turnos, reservas, membresías, planes</p>
+				</div>
+			</div>
+		</div>
+	)}
+
+	{preview === 'music' && (
+		<div class="relative flex h-full items-center justify-center p-6">
+			<div class="w-full max-w-xs rounded-2xl border border-line bg-surface/95 p-4 shadow-2xl">
+				<div class="flex items-center justify-between">
+					<p class="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">Musify / Player</p>
+					<span class:list={['rounded-full px-2 py-0.5 font-mono text-[10px]', current.soft, current.text]}>
+						Supabase
+					</span>
+				</div>
+
+				<div class="mt-4 flex items-center gap-3">
+					<div class="grid size-14 shrink-0 place-items-center rounded-xl bg-linear-to-br from-amber to-[#c44728] text-2xl text-night">
+						♪
+					</div>
+					<div class="min-w-0">
+						<p class="truncate text-sm font-semibold">Mi playlist</p>
+						<p class="truncate text-[10px] text-muted">React Native · audio en buckets</p>
+					</div>
+				</div>
+
+				<div class="mt-4 h-1.5 overflow-hidden rounded-full bg-line">
+					<div class:list={['h-full w-1/3 rounded-full', current.bg]}></div>
+				</div>
+
+				<div class="mt-3 flex items-center justify-between font-mono text-[9px] text-muted">
+					<span>01:24</span>
+					<span class:list={['grid size-7 place-items-center rounded-full text-night', current.bg]}>▶</span>
+					<span>04:12</span>
+				</div>
+			</div>
+		</div>
+	)}
+</div>
