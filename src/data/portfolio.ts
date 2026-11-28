@@ -92,7 +92,7 @@ export const projects: Project[] = [
 		name: 'Box',
 		description:
 			'Panel administrativo web para un box de Crossfit desarrollado con Next.js. Incluye registro de usuarios, gestión de turnos y reservas, pago de membresías y administración de planes.',
-		tags: ['Next.js', 'React', 'Crossfit'],
+		tags: ['Next.js', 'React'],
 		metrics: [
 			{ value: 'Turnos', label: 'reservas' },
 			{ value: 'Membresías', label: 'pagos y planes' },
