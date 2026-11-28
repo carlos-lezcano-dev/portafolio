@@ -79,7 +79,7 @@ Los colores y tipografías se definen en `src/styles/global.css` mediante `@them
 | --- | --- | --- |
 | Musify | Reproductor de audio en React Native con Supabase DB y Storage. Sin despliegue público. | `carlos-lezcano-dev/musify` |
 | Box | Frontend del panel administrativo de Crossfit en Next.js. | `code-loop-py/box` · [Preview](https://box.carlos-lezcano-dev.workers.dev) |
-| Box Core | Backend del panel en NestJS / Node.js. Sin enlace público por ahora. | — |
+| Box Core | Backend del panel en NestJS / Node.js. | `code-loop-py/box-core` |
 
 Las funcionalidades del panel son registro de usuarios, turnos, reservas, pagos de membresías y planes.
 
@@ -116,5 +116,5 @@ Pasos:
 ## Pendientes
 
 - Confirmar el dominio final en Vercel si querés canonical con dominio propio.
-- Hacer público `code-loop-py/box-core` si querés restaurar su enlace `Code`.
+- Confirmar que `code-loop-py/box-core` esté público: el enlace `Code` ya está agregado, pero la API de GitHub todavía devuelve 404.
 - Decidir si se conserva la carpeta `references/` con las capturas usadas como fuente de contenido.

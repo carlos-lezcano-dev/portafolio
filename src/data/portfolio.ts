@@ -118,7 +118,9 @@ export const projects: Project[] = [
 			{ value: 'Reservas', label: 'turnos' },
 			{ value: 'Pagos', label: 'membresías' },
 		],
-		links: [],
+		links: [
+			{ label: 'Code', href: 'https://github.com/code-loop-py/box-core' },
+		],
 		preview: 'backend',
 		accent: 'blue',
 	},
