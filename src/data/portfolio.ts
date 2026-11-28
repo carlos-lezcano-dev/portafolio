@@ -102,6 +102,7 @@ export const projects: Project[] = [
 		],
 		links: [
 			{ label: 'Code', href: 'https://github.com/code-loop-py/box' },
+			{ label: 'Preview', href: 'https://box.carlos-lezcano-dev.workers.dev' },
 		],
 		preview: 'dashboard',
 		accent: 'blue',
